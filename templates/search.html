@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>全系統搜尋</h1>
+<div class="card">
+    <form method="get">
+        <input type="text" name="q" value="{{ keyword or '' }}" placeholder="輸入姓名、帳號、部門、權限關鍵字">
+        <button class="btn" type="submit">搜尋</button>
+    </form>
+</div>
+<div class="card">
+    {% if result_html %}
+        {{ result_html|safe }}
+    {% elif keyword %}
+        <div>找不到符合資料。</div>
+    {% else %}
+        <div>請輸入關鍵字開始搜尋。</div>
+    {% endif %}
+</div>
+{% endblock %}

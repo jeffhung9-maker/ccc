@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ name }}</h1>
+
+<div class="card">
+    <h3>AI 變更風險分析</h3>
+    <div>風險等級：<span class="tag {{ risk.risk_level|lower }}">{{ risk.risk_level }}</span></div>
+    <div>目前 Admin 數：{{ risk.admin_count }} / 上一版：{{ risk.prev_admin_count }}</div>
+    <div>新增帳號：{{ risk.new_accounts }} / 移除帳號：{{ risk.removed_accounts }}</div>
+    {% if risk.messages %}
+        <ul>
+            {% for msg in risk.messages %}
+            <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div>未發現明顯異常。</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>版本管理</h3>
+    <div>最新版本：{{ latest_file or "-" }}</div>
+    <div>上一版本：{{ previous_file or "-" }}</div>
+    {% if can_edit %}
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button class="btn" type="submit">上傳新 Excel</button>
+    </form>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>最新資料預覽</h3>
+    {% if table_html %}
+        {{ table_html|safe }}
+    {% else %}
+        <div>目前沒有資料。</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>差異比較</h3>
+    {% if diff_html %}
+        {{ diff_html|safe }}
+    {% else %}
+        <div>目前沒有可比較資料。</div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>歷史版本下載</h3>
+    <ul>
+        {% for f in files %}
+        <li><a href="/download/{{ name }}/{{ f }}">{{ f }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

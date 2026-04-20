@@ -1,0 +1,17 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:420px; margin:auto;">
+    <h2>企業帳權平台登入</h2>
+    <form method="post">
+        <div><input type="text" name="username" placeholder="帳號"></div>
+        <div><input type="password" name="password" placeholder="密碼"></div>
+        <button class="btn" type="submit">登入</button>
+    </form>
+    <hr>
+    <div>預設帳號：</div>
+    <div>admin / Admin@123456</div>
+    <div>editor / Editor@123456</div>
+    <div>viewer / Viewer@123456</div>
+</div>
+{% endblock %}

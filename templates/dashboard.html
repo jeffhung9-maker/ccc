@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+    <div class="card"><div>系統數</div><div class="metric">{{ stats.systems }}</div></div>
+    <div class="card"><div>版本總數</div><div class="metric">{{ stats.versions }}</div></div>
+    <div class="card"><div>高風險系統</div><div class="metric">{{ stats.high_risk_systems }}</div></div>
+    <div class="card"><div>最新 Admin 帳號總數</div><div class="metric">{{ stats.admin_accounts }}</div></div>
+</div>
+
+<div class="card">
+    <h2>20 系統總覽</h2>
+    <table>
+        <tr>
+            <th>系統</th>
+            <th>版本數</th>
+            <th>最新版本</th>
+            <th>最新資料筆數</th>
+            <th>風險等級</th>
+            <th>說明</th>
+        </tr>
+        {% for s in systems %}
+        <tr>
+            <td><a href="/system/{{ s.name }}">{{ s.name }}</a></td>
+            <td>{{ s.files_count }}</td>
+            <td>{{ s.latest_file }}</td>
+            <td>{{ s.row_count }}</td>
+            <td><span class="tag {{ s.risk.risk_level|lower }}">{{ s.risk.risk_level }}</span></td>
+            <td>
+                {% if s.risk.messages %}
+                    {{ s.risk.messages|join('；') }}
+                {% else %}
+                    無明顯異常
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

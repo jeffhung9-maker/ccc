@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or "企業帳權平台" }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f7f7f9; color: #222; }
+        .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+        .nav a { margin-right: 14px; text-decoration:none; color:#0b57d0; }
+        .card { background:#fff; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+        .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+        .metric { font-size: 28px; font-weight: bold; }
+        table { width:100%; border-collapse: collapse; background:#fff; }
+        th, td { border:1px solid #ddd; padding:8px; text-align:left; vertical-align: top; }
+        th { background:#f0f2f5; }
+        .btn { display:inline-block; padding:8px 12px; border-radius:8px; background:#0b57d0; color:#fff; text-decoration:none; border:none; cursor:pointer; }
+        .tag { display:inline-block; padding:3px 8px; border-radius:999px; font-size:12px; }
+        .low { background:#e6f4ea; color:#137333; }
+        .medium { background:#fef7e0; color:#b06000; }
+        .high { background:#fce8e6; color:#c5221f; }
+        .flash { color:#b00020; margin-bottom:12px; }
+        input[type="text"], input[type="password"], input[type="file"] { padding:8px; width:100%; max-width:340px; margin-bottom:10px; }
+    </style>
+</head>
+<body>
+    {% if session.get('username') %}
+    <div class="topbar">
+        <div class="nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/search">全系統搜尋</a>
+            <a href="/risk-center">風險中心</a>
+        </div>
+        <div>登入者：{{ session.get('username') }}（{{ session.get('role') }}） | <a href="/logout">登出</a></div>
+    </div>
+    {% endif %}
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for message in messages %}
+            <div>{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</body>
+</html>

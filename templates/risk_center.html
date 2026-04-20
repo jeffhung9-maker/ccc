@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>風險中心</h1>
+<div class="card">
+    <table>
+        <tr>
+            <th>系統</th>
+            <th>風險等級</th>
+            <th>Admin 現在/之前</th>
+            <th>新增帳號</th>
+            <th>移除帳號</th>
+            <th>警報</th>
+        </tr>
+        {% for r in rows %}
+        <tr>
+            <td><a href="/system/{{ r.system }}">{{ r.system }}</a></td>
+            <td><span class="tag {{ r.risk_level|lower }}">{{ r.risk_level }}</span></td>
+            <td>{{ r.admin_count }} / {{ r.prev_admin_count }}</td>
+            <td>{{ r.new_accounts }}</td>
+            <td>{{ r.removed_accounts }}</td>
+            <td>
+                {% if r.messages %}
+                    {{ r.messages|join('；') }}
+                {% else %}
+                    無
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
